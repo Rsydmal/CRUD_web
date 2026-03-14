@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD Data Sawit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      position: relative;
+      z-index: 0;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: url('sawit.jpg') center/cover no-repeat;
+      opacity: 0.6;
+      z-index: -1;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-gray-200 min-h-screen flex">
+
+  <!-- PANEL KIRI -->
+  <div class="w-1/3 bg-gray-800 p-6 border-r border-gray-700">
+    <h1 class="text-xl font-bold mb-6 uppercase">Input Data Sawit</h1>
+
+    <input id="kebun" placeholder="Nama Kebun"
+      class="w-full mb-3 p-2 bg-gray-700 border border-gray-600">
+
+    <input id="luas" placeholder="Luas Lahan (Ha)"
+      class="w-full mb-3 p-2 bg-gray-700 border border-gray-600">
+
+    <input id="produksi" placeholder="Produksi (Ton)"
+      class="w-full mb-4 p-2 bg-gray-700 border border-gray-600">
+
+    <button onclick="tambahSawit()"
+      class="w-full bg-blue-600 hover:bg-blue-700 p-2 font-semibold">
+      TAMBAH DATA
+    </button>
+  </div>
+
+  <!-- PANEL KANAN -->
+  <div class="w-2/3 p-6">
+    <h2 class="text-lg font-semibold mb-4">Daftar Produksi Sawit</h2>
+
+    <table class="w-full border border-gray-700">
+      <thead class="bg-gray-800">
+        <tr>
+          <th class="p-2">ID</th>
+          <th class="p-2">Kebun</th>
+          <th class="p-2">Luas</th>
+          <th class="p-2">Produksi</th>
+          <th class="p-2">Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="tabelSawit"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
